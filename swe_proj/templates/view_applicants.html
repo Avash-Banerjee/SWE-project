@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Applicants for This Job</h2>
+
+{% if applicants %}
+  <div class="row">
+    {% for a in applicants %}
+    <div class="col-md-6 mb-3">
+      <div class="card">
+        <div class="card-body">
+          <h5>{{ a.name }}</h5>
+          <p><strong>Qualification:</strong> {{ a.qualification }}</p>
+          <p><strong>Experience:</strong> {{ a.experience }}</p>
+          <p><strong>Skills:</strong> {{ a.skills }}</p>
+          {% if a.cv_filename %}
+            <a href="{{ a.cv_filename }}" target="_blank" class="btn btn-outline-secondary btn-sm">View CV</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>No applicants have applied yet.</p>
+{% endif %}
+{% endblock %}

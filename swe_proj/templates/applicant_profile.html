@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Create / Update Your Profile</h2>
+<form method="POST" enctype="multipart/form-data">
+  <div class="mb-3">
+    <label>Name</label>
+    <input type="text" name="name" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Qualification</label>
+    <input type="text" name="qualification" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Experience</label>
+    <input type="text" name="experience" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Skills</label>
+    <textarea name="skills" class="form-control" rows="3" placeholder="E.g. Python, Django, HTML"></textarea>
+  </div>
+  <div class="mb-3">
+    <label>Upload CV (PDF/DOCX)</label>
+    <input type="file" name="cv" class="form-control">
+  </div>
+  <button class="btn btn-success">Save Profile</button>
+</form>
+{% endblock %}

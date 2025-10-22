@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Register</h2>
+<form method="POST">
+  <input type="email" name="email" placeholder="Email" class="form-control mb-2" required>
+  <input type="password" name="password" placeholder="Password" class="form-control mb-2" required>
+  <select name="user_type" class="form-select mb-2" required>
+    <option value="applicant">Applicant</option>
+    <option value="recruiter">Recruiter</option>
+  </select>
+  <button class="btn btn-primary">Register</button>
+</form>
+{% endblock %}

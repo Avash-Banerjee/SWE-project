@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Post a New Job</h2>
+<form method="POST">
+  <div class="mb-3">
+    <label>Job Title</label>
+    <input type="text" name="title" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Company Name</label>
+    <input type="text" name="company" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Description</label>
+    <textarea name="description" class="form-control" rows="4"></textarea>
+  </div>
+  <div class="mb-3">
+    <label>Skills Required</label>
+    <input type="text" name="skills_required" class="form-control" placeholder="E.g. Python, Flask, SQL">
+  </div>
+  <div class="mb-3">
+    <label>Experience Required</label>
+    <input type="text" name="experience_required" class="form-control" placeholder="e.g. 2-4 years">
+  </div>
+  <div class="mb-3">
+    <label>Location</label>
+    <input type="text" name="location" class="form-control">
+  </div>
+  <button class="btn btn-primary">Post Job</button>
+</form>
+{% endblock %}

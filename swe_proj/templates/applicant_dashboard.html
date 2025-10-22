@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Applicant Dashboard</h2>
+
+{% if not profile %}
+<div class="alert alert-info">You haven't created a profile yet.</div>
+<a href="{{ url_for('applicant_profile') }}" class="btn btn-primary">Create Profile</a>
+{% else %}
+<div class="card mb-4">
+  <div class="card-body">
+    <h4>{{ profile.name }}</h4>
+    <p><strong>Qualification:</strong> {{ profile.qualification }}</p>
+    <p><strong>Experience:</strong> {{ profile.experience }}</p>
+    <p><strong>Skills:</strong> {{ profile.skills }}</p>
+
+    {% if profile.cv_filename %}
+      <a href="{{ profile.cv_filename }}" target="_blank" class="btn btn-outline-success">
+        <i class="bi bi-file-earmark-pdf"></i> View Uploaded CV
+      </a>
+    {% else %}
+      <p class="text-muted">No CV uploaded yet.</p>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+
+<hr>
+<h4>Find Jobs</h4>
+<form method="GET" action="{{ url_for('dashboard') }}" class="row g-3 mb-4">
+  <div class="col-md-3">
+    <input type="text" name="company" value="{{ company_filter }}" placeholder="Filter by Company" class="form-control">
+  </div>
+  <div class="col-md-3">
+    <input type="text" name="role" value="{{ role_filter }}" placeholder="Filter by Role/Title" class="form-control">
+  </div>
+  <div class="col-md-3">
+    <input type="text" name="skill" value="{{ skill_filter }}" placeholder="Filter by Skill" class="form-control">
+  </div>
+  <div class="col-md-3">
+    <button class="btn btn-primary w-100">Search</button>
+  </div>
+</form>
+
+<h4>Available Jobs</h4>
+<div class="row">
+  {% for job in jobs %}
+  <div class="col-md-6 mb-3">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">{{ job.title }}</h5>
+        <h6 class="card-subtitle mb-2 text-muted">{{ job.company }}</h6>
+        <p>{{ job.description[:150] }}...</p>
+        <p><strong>Location:</strong> {{ job.location }}</p>
+        <p><strong>Skills Required:</strong> {{ job.skills_required }}</p>
+
+        <form method="POST" action="{{ url_for('apply_job', job_id=job.id) }}">
+          <button type="submit" class="btn btn-success btn-sm">Apply</button>
+        </form>
+
+      </div>
+    </div>
+  </div>
+  {% else %}
+    <p>No matching jobs found.</p>
+  {% endfor %}
+</div>
+
+{% endblock %}
